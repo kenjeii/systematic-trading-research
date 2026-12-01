@@ -12,6 +12,18 @@ Built two lag-safe backtest tracks (15m opening momentum and 6-year daily cross-
 
 Full analysis: `results/RESEARCH_FINDINGS.md`. Bug/data audit and reference tables: `results/DIAGNOSTIC_APPENDIX.md`.
 
+## New Strategy Investigation — Verified Multi-Regime ETF Dual-Core
+
+| 項目 | 內容 |
+|---|---|
+| Strategy | `V5_Champion_Blend` — 50% 6-pillar monthly CTA + 50% volatility-managed SPY/QQQ, long-only / unlevered / 9 ETFs |
+| Verified window | `2017-01-01`–`2026-11-30`（IS 2017–2023；Blind OOS 2024–2026） |
+| Full Active metrics | CAGR **10.54%**、Sharpe **1.22**、MDD **-8.38%**、Calmar **1.26** |
+| Blind OOS | Sharpe **1.13**、CAGR **10.35%**、MDD **-7.88%**、Sharpe retention **0.89x** |
+| Production runner | V6 dry-run-first Alpaca paper-trading CLI with URL lock, stale-data abort, caps, sell-before-buy, and slippage ledger |
+| Full report | [multi_regime_etf_cta_voleq/STRATEGY_REPORT.md](multi_regime_etf_cta_voleq/STRATEGY_REPORT.md) |
+| Source folder | [multi_regime_etf_cta_voleq/](multi_regime_etf_cta_voleq/) |
+
 ## Directory Map
 
 ```
@@ -38,10 +50,16 @@ src/
     rev2_is_study.py         S0->S4 ablation -> outputs/rev2_is_study.md
     mom_final_backtest.py    M1/M2/M3 x LongOnly/SPY_Hedged simulator
     run_mom_final_oos.py     -> outputs/final_mom_oos_verdict.md
+multi_regime_etf_cta_voleq/  Final verified strategy investigation
+  STRATEGY_REPORT.md         完整研究報告、V1→V5 消融、OOS 驗證、V6 風控
+  backtest/                  frozen V5 simulator + data fetch + report generator
+  runner/                    dry-run-first V6 Alpaca paper-trading runner
+  reports/                   verified V5 OOS report + sample next-open plan
+  tests/                     V5 parity + V6 safety guards（self-contained fixtures）
 skills/quant-recursive-research/SKILL.md
                              7-Gate 遞迴研究流程 + 實戰踩坑清單（可複用）
-tests/                       2 unified fast pytest files + conftest.py
-data/                        *_processed/ CSVs 保留供離線重跑；raw JSON 不進 repo
+tests/                       data-free unified fast pytest for archived tracks
+data/                        ignored locally; fetch on demand, never committed
 ```
 
 ## Reproduce (offline; processed CSVs must exist locally)
@@ -54,7 +72,7 @@ python -m venv .venv
 # unified fast tests (unit + small slices, no multi-minute sweep)
 .venv/Scripts/python -m pytest -q
 
-# Track 1 — 15m 2Y True OOS (reads data/alpaca_processed/)
+# Track 1 — 15m 2Y True OOS (requires locally fetched data/alpaca_processed/)
 .venv/Scripts/python -m src.intraday_15m.run_2y_oos
 
 # Track 2 — daily IS ablation (hard-sealed at 2024-05-31)
@@ -62,9 +80,16 @@ python -m venv .venv
 
 # Track 2 — daily 2.5Y LOCKED OOS verdict
 .venv/Scripts/python -m src.daily_swing.run_mom_final_oos
+
+# Final strategy — fetch V5 9-ETF data, then regenerate the verified OOS report
+.venv/Scripts/python -m multi_regime_etf_cta_voleq.backtest.data
+.venv/Scripts/python -m multi_regime_etf_cta_voleq.backtest.report
+
+# Final strategy — dry-run paper-trading plan (never sends orders by default)
+.venv/Scripts/python -m multi_regime_etf_cta_voleq.runner.live_runner --mode plan --today 2026-12-01
 ```
 
-All run scripts are 100% offline. Only `download*.py` ever touches APIs, and only those read `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` from environment or local `.env` (never hardcoded, never committed).
+Processed data is no longer committed. Only `download*.py` and `backtest/data.py` ever touch APIs, and credentials are read only from environment or local `.env` (never hardcoded, never committed). All packaged tests use deterministic synthetic fixtures and need no market data.
 
 ## Research Workflow
 
