@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .paths import PROCESSED, RAW
+from .paths import PROCESSED, RAW, REPO
 from .universe import FETCH_END, FETCH_START, SYMBOLS
 
 BASE_URL = "https://data.alpaca.markets/v2/stocks/bars"
@@ -32,7 +32,7 @@ def _load_env(path: Path) -> dict[str, str]:
 
 
 def _credentials() -> tuple[str, str]:
-    env = _load_env(PROCESSED.parents[1] / ".env")
+    env = _load_env(REPO / ".env")
     key = os.environ.get("APCA_API_KEY_ID") or env.get("APCA_API_KEY_ID")
     secret = os.environ.get("APCA_API_SECRET_KEY") or env.get("APCA_API_SECRET_KEY")
     if not key or not secret:

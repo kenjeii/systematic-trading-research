@@ -20,8 +20,8 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from multi_regime_etf_cta_voleq.backtest.signals import build_signals
-from multi_regime_etf_cta_voleq.backtest.targets import cta_target, vol_eq_target
+from backtest.signals import build_signals
+from backtest.targets import cta_target, vol_eq_target
 
 from .paths import (
     LEDGER, LOGS_DIR, PLAN_FILE, PLAN_MD, ROOT, STATE_DIR, STATE_FILE,

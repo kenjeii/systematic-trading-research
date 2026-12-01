@@ -4,11 +4,11 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from multi_regime_etf_cta_voleq.backtest.engine import apply_band, run_portfolio
-from multi_regime_etf_cta_voleq.backtest.report import BUGFIX_AFTER, _bootstrap_sharpe
-from multi_regime_etf_cta_voleq.backtest.signals import build_signals
-from multi_regime_etf_cta_voleq.backtest.targets import cta_target, vol_eq_target
-from multi_regime_etf_cta_voleq.backtest.universe import (
+from backtest.engine import apply_band, run_portfolio
+from backtest.report import BUGFIX_AFTER, _bootstrap_sharpe
+from backtest.signals import build_signals
+from backtest.targets import cta_target, vol_eq_target
+from backtest.universe import (
     CASH_PROXY, SINGLE_CAP_CTA, STRESS_COST_PER_SIDE, SYMBOLS,
 )
 

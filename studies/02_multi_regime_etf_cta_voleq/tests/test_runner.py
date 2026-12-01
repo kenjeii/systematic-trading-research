@@ -7,10 +7,10 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from multi_regime_etf_cta_voleq.backtest.signals import build_signals
-from multi_regime_etf_cta_voleq.backtest.targets import cta_target, vol_eq_target
-from multi_regime_etf_cta_voleq.runner import live_runner as lr
-from multi_regime_etf_cta_voleq.runner.universe import SYMBOLS
+from backtest.signals import build_signals
+from backtest.targets import cta_target, vol_eq_target
+from runner import live_runner as lr
+from runner.universe import SYMBOLS
 
 STRATEGY = Path(__file__).resolve().parents[1]
 

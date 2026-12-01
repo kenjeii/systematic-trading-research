@@ -1,4 +1,4 @@
-"""Paths for V6 live runner state, plans, and logs."""
+"""Paths for Study 02 V6 runner state, plans, and logs."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -6,17 +6,18 @@ from pathlib import Path
 _THIS = Path(__file__).resolve()
 
 
-def _find_root() -> Path:
+def _find_repo_root() -> Path:
     for parent in _THIS.parents:
-        if (parent / "config.yaml").exists():
+        if (parent / "pytest.ini").exists():
             return parent
-    raise RuntimeError(f"config.yaml not found above {_THIS}")
+    raise RuntimeError(f"Repo root not found above {_THIS}")
 
 
-ROOT = _find_root()
+REPO = _find_repo_root()
+ROOT = REPO  # backward-compatible alias used by live_runner
 HERE = _THIS.parent
-STATE_DIR = ROOT / "state"
-LOGS_DIR = ROOT / "logs"
+STATE_DIR = REPO / "state"
+LOGS_DIR = REPO / "logs"
 STATE_FILE = STATE_DIR / "v6_state.json"
 PLAN_FILE = STATE_DIR / "next_open_plan.json"
 PLAN_MD = STATE_DIR / "next_open_plan.md"
