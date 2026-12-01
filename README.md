@@ -1,8 +1,10 @@
-# Pure-OHLCV Quant Research — 7-Phase Falsification Study
+# Systematic Trading Research — Falsification Studies, ETF Strategies & Production Runners
 
-Built two lag-safe backtest tracks (15m opening momentum and 6-year daily cross-sectional reversal/momentum) on real Alpaca SIP data, with date-sealed IS/Locked-OOS splits, per-symbol shift isolation, full friction/cost accounting, and multiple-testing controls. Falsified every pure price/volume short-horizon hypothesis across 7 phases: no strategy survived locked True OOS. Negative results matter here because they quantify exactly where raw edge is smaller than real execution friction, and separate beta drift from genuine alpha instead of reporting a tuned discovery-window Sharpe as success.
+Repository: `kenjeii/systematic-trading-research` (formerly `quant-anaylsis-on-reversal-trading`). The project scope has expanded from pure-OHLCV reversal research into a broader systematic trading lab: rigorous falsification studies, verified multi-asset strategies, and dry-run-first production runners.
 
-## Highlights
+The archived pure-OHLCV track built two lag-safe backtest tracks (15m opening momentum and 6-year daily cross-sectional reversal/momentum) on real Alpaca SIP data, with date-sealed IS/Locked-OOS splits, per-symbol shift isolation, full friction/cost accounting, and multiple-testing controls. Falsified every pure price/volume short-horizon hypothesis across 7 phases: no strategy survived locked True OOS. Negative results matter here because they quantify exactly where raw edge is smaller than real execution friction, and separate beta drift from genuine alpha instead of reporting a tuned discovery-window Sharpe as success.
+
+## Archived Highlights — Pure-OHLCV Falsification Track
 
 | 階段 | 資料 | 結果 | 判讀 |
 |---|---|---|---|
@@ -12,7 +14,7 @@ Built two lag-safe backtest tracks (15m opening momentum and 6-year daily cross-
 
 Full analysis: `results/RESEARCH_FINDINGS.md`. Bug/data audit and reference tables: `results/DIAGNOSTIC_APPENDIX.md`.
 
-## New Strategy Investigation — Verified Multi-Regime ETF Dual-Core
+## Verified Strategy — Multi-Regime ETF Dual-Core
 
 | 項目 | 內容 |
 |---|---|

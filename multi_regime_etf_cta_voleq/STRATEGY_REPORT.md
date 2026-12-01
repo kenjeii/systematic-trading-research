@@ -1,4 +1,4 @@
-# Multi-Regime Adaptive ETF Dual-Core — 最終策略研究報告
+# Systematic Trading Research — Multi-Regime Adaptive ETF Dual-Core 最終策略研究報告
 
 **Champion:** `V5_Champion_Blend`
 **架構:** 100% long-only、unlevered、9 檔高流動性美股 ETF
@@ -6,7 +6,7 @@
 **執行假設:** Close-T signal → Open-(T+1) execution、單邊 5 bps、閒置資金賺 `SHY` daily return
 **資料源:** Alpaca SIP `1Day`、`adjustment="all"`
 
-> 本報告只整理已完成且通過驗證的實驗結果。所有績效數字均取自 `reports/ETF_V5_OOS_REPORT.md`；V1–V4 的消融結論取自先前逐輪歸檔，未重新調參或重算。倉儲內不含原始/處理後市場資料，亦不含任何 API 憑證。
+> 本報告屬於 `kenjeii/systematic-trading-research`。報告只整理已完成且通過驗證的實驗結果；所有績效數字均取自 `reports/ETF_V5_OOS_REPORT.md`，V1–V4 的消融結論取自先前逐輪歸檔，未重新調參或重算。Repo 內不含原始/處理後市場資料，亦不含任何 API 憑證。
 
 ---
 
