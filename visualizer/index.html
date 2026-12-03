@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tidepool · Kinetic Strategy Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="sky"></canvas>
+
+  <div id="app">
+    <!-- ───────────── top bar ───────────── -->
+    <header class="topbar glass">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-name">Tidepool</div>
+          <div class="brand-sub" id="traceName">kinetic strategy visualizer</div>
+        </div>
+      </div>
+
+      <nav class="view-tabs" id="viewTabs" aria-label="Visualization mode">
+        <button class="view-tab on" data-view="bounce" title="Kinetic Bounce Arena (V)">Bounce</button>
+        <button class="view-tab" data-view="garden" title="Portfolio Garden (V)">Garden</button>
+        <button class="view-tab" data-view="analytics" title="Charts & Journal (V)">Analytics</button>
+      </nav>
+
+      <div class="controls">
+        <label class="field">
+          <span>Trace</span>
+          <select id="traceSelect" title="Loaded strategy traces"></select>
+        </label>
+        <label class="field">
+          <span>Strategy</span>
+          <select id="strategySelect"></select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="icon-btn" id="btnLoad" title="Load a trace file (.json / .trace.js)">⇪</button>
+        <button class="icon-btn" id="btnSound" title="Ambient sound (M)">♪</button>
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.55" title="Volume" />
+        <button class="icon-btn" id="btnZen" title="Zen mode (Z)">◐</button>
+        <button class="icon-btn" id="btnInfo" title="About this strategy (I)">i</button>
+        <button class="icon-btn" id="btnHelp" title="Keyboard shortcuts (H)">?</button>
+        <input id="fileInput" type="file" accept=".json,.js" hidden />
+      </div>
+    </header>
+
+    <!-- ───────────── separated stages ───────────── -->
+    <main class="views">
+      <!-- 1. KINETIC BOUNCE ARENA (default art/game view) -->
+      <section class="view active" id="view-bounce">
+        <div class="panel glass art-stage">
+          <div class="art-hud">
+            <div class="hud-left">
+              <div class="eyebrow">Kinetic bounce arena</div>
+              <div class="big-date" id="arenaDate">—</div>
+            </div>
+            <div class="hud-right">
+              <div class="hud-pill" id="arenaRegime">Calm</div>
+              <div class="hud-metric">
+                <span class="k">Equity</span>
+                <span class="v" id="arenaEquity">—</span>
+              </div>
+              <div class="hud-metric">
+                <span class="k">Return</span>
+                <span class="v" id="arenaRet">—</span>
+              </div>
+              <div class="hud-metric">
+                <span class="k">Drawdown</span>
+                <span class="v" id="arenaDd">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="arena"></canvas>
+          </div>
+
+          <div class="art-footer">
+            <div class="whisper" id="arenaWhisper">Press Space to watch the bot ricochet between assets · click to nudge · drag to flick a marble</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PORTFOLIO GARDEN (separate breathing-orbs art view) -->
+      <section class="view" id="view-garden">
+        <div class="panel glass art-stage">
+          <div class="art-hud">
+            <div class="hud-left">
+              <div class="eyebrow">Portfolio garden</div>
+              <div class="big-date" id="gardenDate">—</div>
+              <div class="panel-sub" id="gardenSub">each orb is a holding · size = weight · light flows on rebalance</div>
+            </div>
+            <div class="hud-right">
+              <div class="hud-metric">
+                <span class="k">Equity</span>
+                <span class="v" id="gardenEquity">—</span>
+              </div>
+              <div class="hud-metric">
+                <span class="k">Sharpe</span>
+                <span class="v" id="gardenSharpe">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="garden"></canvas></div>
+        </div>
+      </section>
+
+      <!-- 3. ANALYTICS (separate charts, stats & journal view) -->
+      <section class="view" id="view-analytics">
+        <div class="stage-analytics">
+          <section class="panel glass chart-panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">Equity journey</div>
+                <div class="big-date" id="bigDate">—</div>
+              </div>
+              <div class="chart-meta">
+                <div id="compareChips" class="chips"></div>
+                <div class="chart-toggles">
+                  <label class="toggle"><input type="checkbox" id="optLog" checked /><span>log scale</span></label>
+                  <label class="toggle"><input type="checkbox" id="optFuture" /><span>reveal path</span></label>
+                  <label class="toggle"><input type="checkbox" id="optTrades" checked /><span>trade marks</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="chart"></canvas>
+              <div id="tooltip" class="tooltip hidden"></div>
+            </div>
+          </section>
+
+          <aside class="side-analytics">
+            <section class="panel glass stats-panel">
+              <div class="stats" id="stats"></div>
+            </section>
+
+            <section class="panel glass journal-panel">
+              <div class="panel-head">
+                <div class="eyebrow">Bot journal</div>
+                <div class="panel-sub" id="journalCount"></div>
+              </div>
+              <ol class="journal" id="journal"></ol>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- ───────────── transport ───────────── -->
+    <footer class="transport glass">
+      <button class="play" id="btnPlay" title="Play / pause (Space)">
+        <svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z" /></svg>
+      </button>
+      <div class="speed">
+        <span class="eyebrow">pace</span>
+        <div id="speedChips" class="chips"></div>
+      </div>
+      <div class="timeline-wrap">
+        <canvas id="timeline"></canvas>
+      </div>
+      <div class="progress" id="progressText">0%</div>
+    </footer>
+  </div>
+
+  <!-- zen overlay caption -->
+  <div id="zenCaption" class="zen-caption hidden">
+    <div class="zen-date" id="zenDate"></div>
+    <div class="zen-value" id="zenValue"></div>
+    <div class="zen-hint">press Z to return · Space to pause · V to switch view</div>
+  </div>
+
+  <!-- modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card glass">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="dropHint" class="drop-hint hidden">Drop a strategy trace (.json or .trace.js) to visualise it</div>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Generated traces: exporters write traces/*.trace.js and traces/manifest.js -->
+  <script src="traces/manifest.js" onerror="window.STRATEGY_TRACE_FILES=window.STRATEGY_TRACE_FILES||[]"></script>
+  <script src="js/util.js"></script>
+  <script src="js/trace.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/arena.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/garden.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

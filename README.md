@@ -20,6 +20,21 @@ The core scientific contrast: **short-horizon pure price/volume reversal is cons
 
 ![Study 02 equity and drawdown comparison](assets/study02_equity_drawdown.png)
 
+### Interactive Kinetic Visualizer (Tidepool)
+
+An interactive HTML/JS visualizer in [`visualizer/`](visualizer/README.md) with three separated views (**Bounce** multi-chamber kinetic arena, **Garden** portfolio orbs, and **Analytics** equity/drawdown/journal), classic cooldown-limited ball-bounce acoustics, and a strategy-agnostic [`strategy-trace/v1`](visualizer/TRACE_SCHEMA.md) format:
+
+```bash
+# export Study 02 (and optional SMA crossover template) into local traces
+python visualizer/exporters/export_study02.py
+python visualizer/exporters/example_sma_crossover.py
+
+# open visualizer/index.html directly in any browser (or serve locally)
+python -m http.server 8080 --directory visualizer
+```
+
+Works out of the box even before downloading market data thanks to two built-in browser demos (including a 16-stock frequent-rotation polygon demo).
+
 ## Why Both Negative and Positive Results Matter
 
 - **Date-sealed OOS:** Development and blind verification windows are separated before tuning; Study 02 parameters were frozen before `2024-01-01` was unsealed.
@@ -49,6 +64,7 @@ systematic-trading-research/
 │       ├── reports/                   verified OOS report + sample plan
 │       └── tests/                     V5 parity + V6 safety guards
 ├── skills/quant-recursive-research/   7-gate research methodology
+├── visualizer/                        interactive kinetic strategy visualizer (Tidepool)
 ├── requirements.txt                   single root dependency file
 └── pytest.ini                         root-level test discovery
 ```

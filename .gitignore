@@ -7,3 +7,5 @@ outputs/
 data/
 logs/
 state/*.json
+visualizer/traces/*.trace.js
+visualizer/traces/manifest.js
