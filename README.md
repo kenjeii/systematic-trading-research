@@ -63,7 +63,9 @@ systematic-trading-research/
 │       ├── runner/                    dry-run-first V6 paper runner
 │       ├── reports/                   verified OOS report + sample plan
 │       └── tests/                     V5 parity + V6 safety guards
-├── skills/quant-recursive-research/   7-gate research methodology
+├── skills/
+│   ├── quant-recursive-research/      7-gate research methodology
+│   └── kinetic-strategy-visualizer/   reusable Tidepool visualization skill
 ├── visualizer/                        interactive kinetic strategy visualizer (Tidepool)
 ├── requirements.txt                   single root dependency file
 └── pytest.ini                         root-level test discovery
