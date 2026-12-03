@@ -4,9 +4,10 @@ A calm, ambient web visualizer for systematic trading strategies, built for [`ke
 
 ## Quick Start
 
-1. **Open directly in any browser** (no build step, no server required):
-   Open [`visualizer/index.html`](index.html) in Chrome, Edge, Firefox, or Safari.
-2. **Or serve locally** if you prefer:
+- **Try it live online (GitHub Pages):** https://kenjeii.github.io/systematic-trading-research/visualizer/
+- **Open directly from disk** (no build step, no server required):
+  Open [`visualizer/index.html`](index.html) in Chrome, Edge, Firefox, or Safari.
+- **Or serve locally** if you prefer:
    ```bash
    python -m http.server 8080 --directory visualizer
    ```

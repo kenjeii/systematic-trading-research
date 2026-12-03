@@ -4,8 +4,12 @@
 ![Tests](https://img.shields.io/badge/tests-33%20passed-brightgreen)
 ![Data](https://img.shields.io/badge/data-Alpaca%20SIP-orange)
 ![License](https://img.shields.io/badge/license-CC0--1.0-lightgrey)
+[![Live Visualizer](https://img.shields.io/badge/Live%20Visualizer-Tidepool-c99738)](https://kenjeii.github.io/systematic-trading-research/visualizer/)
 
 A disciplined systematic trading research lab containing both **negative falsification studies** and **blind-OOS-verified production strategies**, built on real Alpaca SIP data with date-sealed splits, Close-T → Open-T+1 execution, realistic friction, and pre-registered verdicts.
+
+> **Interactive Demo:** [**Launch Tidepool — Live Kinetic Strategy Visualizer ↗**](https://kenjeii.github.io/systematic-trading-research/visualizer/)  
+> Watch trading bots rebalance in real time inside a deep-space multi-chamber bounce arena (`Bounce`), portfolio orb view (`Garden`), or traditional equity/drawdown charts (`Analytics`). Works directly in the browser with no install — press `Space` to play, `V` to switch views, and `M` for bounce acoustics.
 
 ## Research Portfolio at a Glance
 
@@ -21,6 +25,8 @@ The core scientific contrast: **short-horizon pure price/volume reversal is cons
 ![Study 02 equity and drawdown comparison](assets/study02_equity_drawdown.png)
 
 ### Interactive Kinetic Visualizer (Tidepool)
+
+[**Open the Live Visualizer on GitHub Pages ↗**](https://kenjeii.github.io/systematic-trading-research/visualizer/)
 
 An interactive HTML/JS visualizer in [`visualizer/`](visualizer/README.md) with three separated views (**Bounce** multi-chamber kinetic arena, **Garden** portfolio orbs, and **Analytics** equity/drawdown/journal), classic cooldown-limited ball-bounce acoustics, and a strategy-agnostic [`strategy-trace/v1`](visualizer/TRACE_SCHEMA.md) format:
 
